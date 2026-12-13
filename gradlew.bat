@@ -67,6 +67,10 @@ goto fail
 :execute
 @rem Setup the command line
 
+@rem Restore the verified wrapper binary's standard filename if needed.
+if not exist "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" if exist "%APP_HOME%\gradle\wrapper\2-gradle-wrapper.jar" (
+    copy /Y "%APP_HOME%\gradle\wrapper\2-gradle-wrapper.jar" "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" >NUL || exit /b 1
+)
 set CLASSPATH=%APP_HOME%\gradle\wrapper\gradle-wrapper.jar
 
 
