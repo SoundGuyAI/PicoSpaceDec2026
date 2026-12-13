@@ -80,7 +80,12 @@ case "`uname`" in
     ;;
 esac
 
-CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
+# GitHub's upload route may store the verified wrapper under a transport-prefixed name.
+WRAPPER_DIR=$APP_HOME/gradle/wrapper
+if [ ! -r "$WRAPPER_DIR/gradle-wrapper.jar" ] && [ -r "$WRAPPER_DIR/2-gradle-wrapper.jar" ]; then
+    cp "$WRAPPER_DIR/2-gradle-wrapper.jar" "$WRAPPER_DIR/gradle-wrapper.jar" || exit 1
+fi
+CLASSPATH=$WRAPPER_DIR/gradle-wrapper.jar
 
 
 # Determine the Java command to use to start the JVM.
