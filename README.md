@@ -16,7 +16,7 @@ Set up a supported machine with a compatible PICO OS 6 emulator and Android SDK 
 Open this directory in Android Studio and choose the PICO OS 6 emulator. From a terminal:
 
 ```sh
-./gradlew :app:testDebugUnitTest :app:assembleDebug
+sh ./gradlew :app:testDebugUnitTest :app:assembleDebug
 adb devices
 adb -s <pico-emulator-serial> install -r app/build/outputs/apk/debug/app-debug.apk
 adb -s <pico-emulator-serial> shell am start -n com.soundguy.picospace/.LaunchActivity
